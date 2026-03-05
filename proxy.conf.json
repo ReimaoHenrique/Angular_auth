@@ -1,0 +1,18 @@
+{
+  "/api/auth": {
+    "target": "https://ael-auth.vercel.app",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/auth": ""
+    }
+  },
+  "/api/perfil": {
+    "target": "https://perfil-ael.vercel.app",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/perfil": ""
+    }
+  }
+}

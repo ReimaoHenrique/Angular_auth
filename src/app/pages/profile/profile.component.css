@@ -1,0 +1,45 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.page {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: radial-gradient(circle at top, rgba(0, 188, 212, 0.15), transparent 60%),
+    linear-gradient(135deg, rgba(255, 183, 77, 0.1), transparent 45%);
+}
+
+.card {
+  width: min(540px, 100%);
+}
+
+.content {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.value {
+  margin-top: 4px;
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  word-break: break-all;
+}
+
+.token {
+  font-size: 0.85rem;
+}
+
+.status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #37474f;
+}

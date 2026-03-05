@@ -1,0 +1,48 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span>Meu Perfil</span>
+  <span class="spacer"></span>
+  <button mat-button (click)="recarregarPerfil()" [disabled]="isLoadingUser()">
+    {{ isLoadingUser() ? 'Carregando...' : 'Recarregar perfil' }}
+  </button>
+  <button mat-button (click)="atualizarToken()" [disabled]="isRefreshing()">
+    {{ isRefreshing() ? 'Atualizando...' : 'Atualizar token' }}
+  </button>
+  <button mat-button (click)="sair()">Sair</button>
+</mat-toolbar>
+
+<section class="page">
+  <mat-card class="card">
+    <mat-card-header>
+      <mat-card-title>Bem-vindo, {{ authState()?.email }}</mat-card-title>
+      <mat-card-subtitle>Dados carregados do microserviço de perfil.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="content">
+      <div>
+        <strong>Email no token:</strong>
+        <div class="value">{{ authState()?.email ?? '-' }}</div>
+      </div>
+      @if (isLoadingUser()) {
+        <p class="status">Carregando perfil...</p>
+      } @else if (user()) {
+        <div>
+          <strong>ID:</strong>
+          <div class="value">{{ user()?.id }}</div>
+        </div>
+        <div>
+          <strong>Email no perfil:</strong>
+          <div class="value">{{ user()?.email }}</div>
+        </div>
+        @if (user()?.name) {
+          <div>
+            <strong>Nome:</strong>
+            <div class="value">{{ user()?.name }}</div>
+          </div>
+        }
+      }
+      @if (statusMessage()) {
+        <p class="status">{{ statusMessage() }}</p>
+      }
+    </mat-card-content>
+  </mat-card>
+</section>

@@ -1,0 +1,35 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.page {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: radial-gradient(circle at top, rgba(0, 188, 212, 0.15), transparent 60%),
+    linear-gradient(135deg, rgba(255, 183, 77, 0.1), transparent 45%);
+}
+
+.card {
+  width: min(460px, 100%);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+.error {
+  margin: 0;
+  color: #c62828;
+  font-size: 0.9rem;
+}

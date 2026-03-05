@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/auth/(.*)",
+      "destination": "https://ael-auth.vercel.app/$1"
+    },
+    {
+      "source": "/api/perfil/(.*)",
+      "destination": "https://perfil-ael.vercel.app/$1"
+    }
+  ]
+}
